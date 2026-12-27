@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "my-ai-agent"
+version = "0.1.0"
+description = "Structured agentic AI learning project from scratch with tool calling, memory, RAG search, human-in-the-loop approval, and evals."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+gemini = ["google-genai>=3.8.0"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+my-ai-agent = "agent.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
